@@ -42,17 +42,6 @@
 Diffusion models have achieved remarkable success, yet their training remains inefficient due to a severe optimization bottleneck, which we term <b>Representation Degradation</b>. As noise levels increase, the outputs of the trained model exhibit progressive structural distortion, which can destabilize training and impair generation quality. Our analysis shows that irreducible residuals induce gradient interference across noise levels through shared parameters, perturbing learned representations, while weak Neural Tangent Kernel (NTK) modes slow error correction. Based on a criterion for minimizing stationary parameter variance, we propose <b>Representation Preservation Diffusion Models (RPDM)</b>, which reallocate optimization across noise levels without external representation guidance. Across diffusion backbones, RPDM improves representation and generation quality, accelerating training convergence.
 </p>
 
-<h2>Method</h2>
-
-<p>
-For a generalized prediction target $y_\lambda = c_{x,\lambda} x_0 + c_{\epsilon,\lambda} \epsilon$ under log-SNR $\lambda$, RPDM reallocates optimization across noise levels via scalar loss weighting derived from the second moments of the scaled data and noise components:
-</p>
-
-$$M_1(\lambda) \propto \rho(\lambda) |\dot{\lambda}_{t(\lambda)}| \sqrt{c_{x,\lambda}^2 \alpha_\lambda^2 q_x + c_{\epsilon,\lambda}^2 \sigma_\lambda^2}$$
-
-<p>
-where $q_x = d^{-1}\mathbb{E}\|x_0\|_2^2$ ($q_x = 1$ in latent diffusion after latent normalization). RPDM requires no external pretrained encoders or architectural modifications and introduces negligible computational overhead.
-</p>
 
 <h2>Requirements and Installation</h2>
 
