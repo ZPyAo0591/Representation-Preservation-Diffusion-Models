@@ -36,14 +36,13 @@
 
 </div>
 
-<h2>Abstract</h2>
+<h2>📌 Abstract</h2>
 
 <p>
 Diffusion models have achieved remarkable success, yet their training remains inefficient due to a severe optimization bottleneck, which we term <b>Representation Degradation</b>. As noise levels increase, the outputs of the trained model exhibit progressive structural distortion, which can destabilize training and impair generation quality. Our analysis shows that irreducible residuals induce gradient interference across noise levels through shared parameters, perturbing learned representations, while weak Neural Tangent Kernel (NTK) modes slow error correction. Based on a criterion for minimizing stationary parameter variance, we propose <b>Representation Preservation Diffusion Models (RPDM)</b>, which reallocate optimization across noise levels without external representation guidance. Across diffusion backbones, RPDM improves representation and generation quality, accelerating training convergence.
 </p>
 
-
-<h2>Requirements and Installation</h2>
+<h2>🛠️ Requirements and Installation</h2>
 
 <p>You can refer to the following instructions to configure the environment required for the experiments.</p>
 
@@ -60,7 +59,7 @@ conda activate diffusion
 pip install -r requirements.txt
 ```
 
-<h2>Data Preparation</h2>
+<h2>🗂️ Data Preparation</h2>
 
 <h3>CelebA Dataset</h3>
 
@@ -116,7 +115,7 @@ python ./preprocessing/encode_latent.py --input /path/to/imagenet --output /path
 During compression, we use a scale factor of <code>0.18215</code> to stabilize diffusion model training, and divide by <code>0.18215</code> during decompression, following <a href="https://github.com/CompVis/latent-diffusion">LDM</a> and <a href="https://github.com/huggingface/diffusers/issues/437#issuecomment-1356945792">DiT</a>. The compressed latent codes are treated as images, except for their file extension.
 </p>
 
-<h2>Reference Statistics</h2>
+<h2>📑 Reference Statistics</h2>
 
 <p>
 To compare different generative models, we use FID, sFID, Precision, Recall, and Inception Score, calculated using sample batches stored in <code>.npz</code> files.
@@ -140,21 +139,21 @@ python ./preprocessing/cal_ref_stats.py --base_path=/path/to/dataset --dataset_t
 
 <p>Additionally, we provide pre-calculated <code>.npz</code> files for CIFAR-10 and CelebA containing <code>mu</code> and <code>sigma</code> values.</p>
 
-<h2>Train Model</h2>
+<h2>🚀 Train Model</h2>
 
 <p>
 To train our diffusion models and reproduce the results in our paper, use the command script at <a href="./run.sh">run.sh</a>, which includes experiment commands with the corresponding parameters.
 </p>
 
-<h2>Acknowledgements</h2>
+<h2>💡 Acknowledgements</h2>
 
 <p>
 This repository is based on <a href="https://github.com/openai/guided-diffusion">openai/guided-diffusion</a>. We use implementations for sampling and FID evaluation from <a href="https://github.com/NVlabs/edm">NVlabs/edm</a>.
 </p>
 
-<h2>Citation</h2>
+<h2>📚 Citation</h2>
 
-<p>If you find this repository useful, please consider giving it a star and citing our work.</p>
+<p>If you find this repository useful, please consider giving it a star ⭐ and citing our work 📄.</p>
 
 ```bibtex
 @article{yao2026elucidating,
