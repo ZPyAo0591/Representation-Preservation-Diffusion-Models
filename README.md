@@ -71,7 +71,7 @@ If you find this repository useful, please consider giving it a star ⭐ and cit
 ```bibtex
 @article{yao2026elucidating,
   title={Elucidating Representation Degradation Problem in Diffusion Model Training},
-  author={Yao, Zhipeng and Li, Dazhou and Zhang, Zitong and Mahee, Durude and Zhu, Fan and Zhang, Wenbin and He, Xinwei and Jin, Yeying and Yu, Rui},
+  author={Yao, Zhipeng and Li, Dazhou and Zhu, Fan and Zhang, Zitong and Zhang, Wenbin and He, Xinwei and Jin, Yeying and Yu, Rui},
   journal={arXiv preprint arXiv:2605.10790},
   year={2026}
 }
