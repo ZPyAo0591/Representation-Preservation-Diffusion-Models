@@ -53,25 +53,6 @@
 Diffusion models have achieved remarkable success, yet training remains inefficient due to a severe optimization bottleneck, which we term Representation Degradation. As noise levels increase, the trained model's outputs exhibit progressive structural distortion, which can destabilize training and degrade generation quality. Our analysis shows that irreducible residuals induce gradient interference across noise levels through shared parameters, perturbing learned representations, while weak Neural Tangent Kernel (NTK) modes slow error correction. Based on a criterion for minimizing stationary parameter variance, we propose Representation Preservation Diffusion Models (RPDM), which reallocate optimization across noise levels without external representation guidance. Across diffusion backbones, RPDM improves representation and generation quality, accelerating training convergence.
 </p>
 
-<h2>🔬 Understanding Representation Degradation</h2>
-
-<p>
-We investigate representation degradation through the lens of the Neural Tangent Kernel (NTK), revealing how increasing noise levels weaken mode-wise error correction during diffusion model training.
-</p>
-
-<div align="center">
-
-<p>
-  <img src="./pics/ntk_analysis.png" width="95%" alt="NTK Analysis Across Diffusion Noise Levels">
-</p>
-
-<p>
-  <b>NTK Analysis Across Diffusion Noise Levels.</b><br>
-  The NTK block structure becomes less distinct at high noise levels, while several eigenvalues decrease, indicating weaker mode-wise error correction under local frozen-kernel dynamics.
-</p>
-
-</div>
-
 <h2>📊 Main Results</h2>
 
 <p>
@@ -88,6 +69,20 @@ RPDM improves learned representations and generation quality while accelerating 
 
 <p>
   <em>Evaluation of learned representations through linear probing accuracy across diffusion timesteps and layer-wise effective rank across noise levels.</em>
+</p>
+
+</div>
+
+<h3>NTK Eigenspectrum</h3>
+
+<div align="center">
+
+<p>
+  <img src="./pics/ntk_eigenvalue.png" width="95%" alt="NTK Eigenspectrum Comparison">
+</p>
+
+<p>
+  <em>Comparison of NTK eigenvalue spectra between the baseline (top) and RPDM (bottom) across training stages.</em>
 </p>
 
 </div>
