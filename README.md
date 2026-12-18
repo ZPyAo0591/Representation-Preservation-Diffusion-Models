@@ -53,11 +53,24 @@
 Diffusion models have achieved remarkable success, yet training remains inefficient due to a severe optimization bottleneck, which we term Representation Degradation. As noise levels increase, the trained model's outputs exhibit progressive structural distortion, which can destabilize training and degrade generation quality. Our analysis shows that irreducible residuals induce gradient interference across noise levels through shared parameters, perturbing learned representations, while weak Neural Tangent Kernel (NTK) modes slow error correction. Based on a criterion for minimizing stationary parameter variance, we propose Representation Preservation Diffusion Models (RPDM), which reallocate optimization across noise levels without external representation guidance. Across diffusion backbones, RPDM improves representation and generation quality, accelerating training convergence.
 </p>
 
-<h2>📊 Main Results</h2>
+<h2>✨ Main Contributions</h2>
 
-<p>
-RPDM improves learned representations and generation quality while accelerating training convergence across diffusion backbones, without external representation guidance.
-</p>
+<ul>
+  <li>
+    <b>Problem Identification.</b>
+    We identify representation degradation as an optimization bottleneck in diffusion model training, characterized by progressive structural distortion in model predictions as noise levels increase.
+  </li>
+  <li>
+    <b>Theoretical Analysis.</b>
+    We explain representation degradation through gradient interference across noise levels induced by irreducible residuals and slow error correction associated with weak NTK modes.
+  </li>
+  <li>
+    <b>Representation Preservation.</b>
+    We derive RPDM from a criterion for minimizing stationary parameter variance, improving representation and generation quality while accelerating training convergence without external representation guidance.
+  </li>
+</ul>
+
+<h2>📊 Main Results</h2>
 
 <h3>Representation Quality</h3>
 
@@ -89,10 +102,6 @@ RPDM improves learned representations and generation quality while accelerating 
 
 <h3>Training Convergence</h3>
 
-<p>
-RPDM consistently accelerates training convergence across six DiT and U-ViT backbones on ImageNet 256×256.
-</p>
-
 <div align="center">
 
 <p>
@@ -100,7 +109,7 @@ RPDM consistently accelerates training convergence across six DiT and U-ViT back
 </p>
 
 <p>
-  <em>Convergence curves on ImageNet 256×256. Intermediate FID values of DiT are approximated from previously published training curves for visualization only.</em>
+  <em>Training convergence across six DiT and U-ViT backbones on ImageNet 256×256. Intermediate FID values of DiT are approximated from previously published training curves for visualization only.</em>
 </p>
 
 </div>
@@ -121,7 +130,9 @@ RPDM consistently accelerates training convergence across six DiT and U-ViT back
 
 <h2>🚀 Quick Start</h2>
 
-<p>Clone the repository and set up the environment:</p>
+<h3>Installation</h3>
+
+<p>Clone the repository and create a conda environment:</p>
 
 ```bash
 git clone https://github.com/ZPyAo0591/Representation-Preservation-Diffusion-Models.git
@@ -131,27 +142,18 @@ conda env create -f environment.yml
 conda activate diffusion
 ```
 
-<p>
-Prepare the datasets following the Data Preparation instructions below.
-Training commands and experimental configurations are provided in <a href="./run.sh">run.sh</a>.
-</p>
-
-<h2>🛠️ Requirements and Installation</h2>
-
-<p>You can refer to the following instructions to configure the environment required for the experiments.</p>
-
-<p>Create a new conda environment:</p>
-
-```bash
-conda env create -f environment.yml
-conda activate diffusion
-```
-
-<p>Or install the necessary packages via pip:</p>
+<p>Alternatively, install the dependencies via pip:</p>
 
 ```bash
 pip install -r requirements.txt
 ```
+
+<h3>Training</h3>
+
+<p>
+Prepare the datasets following the Data Preparation instructions below.
+Training commands and experimental configurations for reproducing our results are provided in <a href="./run.sh">run.sh</a>.
+</p>
 
 <h2>🗂️ Data Preparation</h2>
 
@@ -163,10 +165,10 @@ We follow <a href="https://github.com/yang-song/score_sde/blob/0acb9e0ea3b8cccd9
 
 <ol>
   <li>
-    <b>Download CelebA</b>: Download the dataset <a href="http://mmlab.ie.cuhk.edu.hk/projects/CelebA.html">here</a> into the <code>data/</code> directory. Select <code>Align&amp;Cropped Images</code> and download <code>Img/img_align_celeba.zip</code>, <code>Anno/list_attr_celeba.txt</code>, and <code>Eval/list_eval_partition.txt</code>. Unzip <code>Img/img_align_celeba.zip</code> into <code>data/</code>.
+    <b>Download CelebA:</b> Download the dataset <a href="http://mmlab.ie.cuhk.edu.hk/projects/CelebA.html">here</a> into the <code>data/</code> directory. Select <code>Align&amp;Cropped Images</code> and download <code>Img/img_align_celeba.zip</code>, <code>Anno/list_attr_celeba.txt</code>, and <code>Eval/list_eval_partition.txt</code>. Unzip <code>Img/img_align_celeba.zip</code> into <code>data/</code>.
   </li>
   <li>
-    <b>Preprocess CelebA</b>: Run the following script for <code>--partition=[train, val, test]</code> to cache all necessary data. The preprocessed files will be saved in <code>CelebA/</code>.
+    <b>Preprocess CelebA:</b> Run the following script for <code>--partition=[train, val, test]</code> to cache all necessary data. The preprocessed files will be saved in <code>CelebA/</code>.
   </li>
 </ol>
 
@@ -177,14 +179,14 @@ python ./preprocessing/preprocess_celeba.py --data_dir=/path/to/data/ --out_dir=
 <h3>ImageNet Dataset</h3>
 
 <p>
-For ImageNet, download the dataset from the <a href="https://image-net.org/download-images">official website</a>. We provide both online and offline preprocessing.
+Download ImageNet from the <a href="https://image-net.org/download-images">official website</a>. We provide both online and offline preprocessing.
 </p>
 
 <h4>ImageNet-64</h4>
 
 <ul>
-  <li><b>Online Processing</b>: Integrated into <a href="/datasets/data_loader.py">data_loader.py</a>.</li>
-  <li><b>Offline Preprocessing</b>: Use <a href="/preprocessing/image_resizer_imagenet.py">image_resizer_imagenet.py</a>:</li>
+  <li><b>Online Processing:</b> Integrated into <a href="./datasets/data_loader.py">data_loader.py</a>.</li>
+  <li><b>Offline Preprocessing:</b> Use <a href="./preprocessing/image_resizer_imagenet.py">image_resizer_imagenet.py</a>.</li>
 </ul>
 
 ```bash
@@ -192,13 +194,13 @@ python ./preprocessing/image_resizer_imagenet.py -i /path/to/imagenet -o /path/t
 ```
 
 <p>
-We refer to <a href="https://arxiv.org/abs/1707.08819">this paper</a> and use code from <a href="https://github.com/PatrykChrabaszcz/Imagenet32_Scripts/blob/master/image_resizer_imagent.py">PatrykChrabaszcz/resize</a> and <a href="https://github.com/openai/guided-diffusion/blob/22e0df8183507e13a7813f8d38d51b072ca1e67c/guided_diffusion/image_datasets.py#L126">openai/guided-diffusion</a>, using BOX and BICUBIC methods for resizing.
+We follow <a href="https://arxiv.org/abs/1707.08819">this paper</a> and use implementations from <a href="https://github.com/PatrykChrabaszcz/Imagenet32_Scripts/blob/master/image_resizer_imagent.py">PatrykChrabaszcz/resize</a> and <a href="https://github.com/openai/guided-diffusion/blob/22e0df8183507e13a7813f8d38d51b072ca1e67c/guided_diffusion/image_datasets.py#L126">openai/guided-diffusion</a>, using BOX and BICUBIC methods for resizing.
 </p>
 
 <h4>ImageNet-256</h4>
 
 <p>
-For ImageNet-256, we crop images to 256x256 and compress them using AutoencoderKL from <a href="https://github.com/huggingface/diffusers/blob/main/src/diffusers/models/autoencoder_kl.py">Diffusers</a>. We provide a preprocessing script at <a href="./preprocessing/encode.py">encode.py</a>:
+For ImageNet-256, we crop images to 256×256 and compress them using AutoencoderKL from <a href="https://github.com/huggingface/diffusers/blob/main/src/diffusers/models/autoencoder_kl.py">Diffusers</a>. The preprocessing script is provided in <a href="./preprocessing/encode_latent.py">encode_latent.py</a>.
 </p>
 
 ```bash
@@ -206,37 +208,33 @@ python ./preprocessing/encode_latent.py --input /path/to/imagenet --output /path
 ```
 
 <p>
-During compression, we use a scale factor of <code>0.18215</code> to stabilize diffusion model training, and divide by <code>0.18215</code> during decompression, following <a href="https://github.com/CompVis/latent-diffusion">LDM</a> and <a href="https://github.com/huggingface/diffusers/issues/437#issuecomment-1356945792">DiT</a>. The compressed latent codes are treated as images, except for their file extension.
+Following <a href="https://github.com/CompVis/latent-diffusion">LDM</a> and <a href="https://github.com/huggingface/diffusers/issues/437#issuecomment-1356945792">DiT</a>, we multiply latent codes by a scale factor of <code>0.18215</code> during compression and divide by the same factor during decompression. The compressed latent codes are treated as images, except for their file extension.
 </p>
 
 <h2>📑 Reference Statistics</h2>
 
 <p>
-To compare different generative models, we use FID, sFID, Precision, Recall, and Inception Score, calculated using sample batches stored in <code>.npz</code> files.
+We evaluate generative models using FID, sFID, Precision, Recall, and Inception Score, calculated from sample batches stored in <code>.npz</code> files.
 </p>
 
 <h3>Download Batches</h3>
 
 <p>
-OpenAI provides pre-computed sample batches for reference datasets and several baselines in <code>.npz</code> format. For download links, refer to <a href="./evaluations/README.md">evaluations/README.md</a>.
+OpenAI provides pre-computed sample batches for reference datasets and several baselines. Download links are available in <a href="./evaluations/README.md">evaluations/README.md</a>.
 </p>
 
 <h3>Compute Your Own Statistics</h3>
 
 <p>
-We also provide <a href="./preprocessing/cal_ref_stats.py">cal_ref_stats.py</a> to compute <code>sigma</code> and <code>mu</code> for custom datasets:
+Use <a href="./preprocessing/cal_ref_stats.py">cal_ref_stats.py</a> to compute <code>sigma</code> and <code>mu</code> for custom datasets:
 </p>
 
 ```bash
 python ./preprocessing/cal_ref_stats.py --base_path=/path/to/dataset --dataset_type=train --dataset_name=my_dataset --batch_size=32 --image_size=64
 ```
 
-<p>Additionally, we provide pre-calculated <code>.npz</code> files for CIFAR-10 and CelebA containing <code>mu</code> and <code>sigma</code> values.</p>
-
-<h2>🚀 Train Model</h2>
-
 <p>
-To train our diffusion models and reproduce the results in our paper, use the command script at <a href="./run.sh">run.sh</a>, which includes experiment commands with the corresponding parameters.
+Pre-computed reference statistics containing <code>mu</code> and <code>sigma</code> are also provided for CIFAR-10 and CelebA.
 </p>
 
 <h2>💡 Acknowledgements</h2>
@@ -247,7 +245,9 @@ This repository is based on <a href="https://github.com/openai/guided-diffusion"
 
 <h2>📚 Citation</h2>
 
-<p>If you find this repository useful, please consider giving it a star ⭐ and citing our work 📄.</p>
+<p>
+If you find this work useful, please consider giving this repository a star ⭐ and citing our paper.
+</p>
 
 ```bibtex
 @article{yao2026elucidating,
