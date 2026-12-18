@@ -26,29 +26,21 @@
 </p>
 
 <p>
-  <a href="https://arxiv.org/abs/2605.10790">
-    <img src="https://img.shields.io/badge/arXiv-2605.10790-b31b1b.svg" alt="arXiv">
-  </a>
-  <a href="https://github.com/ZPyAo0591/Representation-Preservation-Diffusion-Models">
-    <img src="https://img.shields.io/badge/GitHub-RPDM-181717.svg?logo=github" alt="GitHub">
-  </a>
-  <a href="https://openreview.net/forum?id=pMqHnGtnUU">
-    <img src="https://img.shields.io/badge/NeurIPS%202026-5%2C%205%2C%205%20%2F%206%20(Accept)-7B2CBF.svg" alt="NeurIPS 2026" title="5: Accept">
-  </a>
-  <a href="https://openreview.net/forum?id=5SIOkKsRDd">
-    <img src="https://img.shields.io/badge/ICLR%202027-3%2C%203%2C%203%20%2F%204%20(Weak%20Accept)-007ACC.svg" alt="ICLR 2027" title="3: Weak Accept">
-  </a>
+  <a href="https://arxiv.org/abs/2605.10790"><img src="https://img.shields.io/badge/arXiv-2605.10790-b31b1b.svg" alt="arXiv"></a>
+  <a href="https://github.com/ZPyAo0591/Representation-Preservation-Diffusion-Models"><img src="https://img.shields.io/badge/GitHub-RPDM-181717.svg?logo=github" alt="GitHub"></a>
+  <a href="https://openreview.net/forum?id=pMqHnGtnUU"><img src="https://img.shields.io/badge/NeurIPS%202026-5%2C%205%2C%205%20%2F%206%20(Accept)-7B2CBF.svg" alt="NeurIPS 2026" title="5: Accept"></a>
+  <a href="https://openreview.net/forum?id=5SIOkKsRDd"><img src="https://img.shields.io/badge/ICLR%202027-3%2C%203%2C%203%20%2F%204%20(Weak%20Accept)-007ACC.svg" alt="ICLR 2027" title="3: Weak Accept"></a>
+</p>
+
+<br>
+
+<p>
+  <img src="./pics/prediction_distribution.png" width="90%" alt="Representation Degradation in Diffusion Models">
 </p>
 
 <p>
-  <img src="./pics/prediction_distribution.png" width="100%" alt="Representation Degradation in Diffusion Models">
-</p>
-
-<p>
-  <em>
-    <b>Representation Degradation in Diffusion Models.</b>
-    As forward diffusion progressively corrupts the inputs, the trained model's predicted image distribution becomes increasingly stretched and flattened, while the predicted noise distribution shifts from isotropic to anisotropic.
-  </em>
+  <b>Representation Degradation in Diffusion Models.</b><br>
+  As forward diffusion progressively corrupts the inputs, the trained model's predicted image distribution becomes increasingly stretched and flattened, while the predicted noise distribution shifts from isotropic to anisotropic.
 </p>
 
 </div>
@@ -59,23 +51,73 @@
 Diffusion models have achieved remarkable success, yet training remains inefficient due to a severe optimization bottleneck, which we term Representation Degradation. As noise levels increase, the trained model's outputs exhibit progressive structural distortion, which can destabilize training and degrade generation quality. Our analysis shows that irreducible residuals induce gradient interference across noise levels through shared parameters, perturbing learned representations, while weak Neural Tangent Kernel (NTK) modes slow error correction. Based on a criterion for minimizing stationary parameter variance, we propose Representation Preservation Diffusion Models (RPDM), which reallocate optimization across noise levels without external representation guidance. Across diffusion backbones, RPDM improves representation and generation quality, accelerating training convergence.
 </p>
 
-<h2>📊 Main Results</h2>
+<h2>🔬 Understanding Representation Degradation</h2>
 
 <p>
-RPDM consistently accelerates training convergence across six DiT and U-ViT backbones on ImageNet 256×256, without external representation guidance.
+We investigate representation degradation through the lens of the Neural Tangent Kernel (NTK), revealing how increasing noise levels weaken mode-wise error correction during diffusion model training.
 </p>
 
 <div align="center">
 
 <p>
-  <img src="./pics/convergence_curve.png" width="100%" alt="Training Convergence Comparison on ImageNet">
+  <img src="./pics/ntk_analysis.png" width="95%" alt="NTK Analysis Across Diffusion Noise Levels">
 </p>
 
 <p>
-  <em>
-    <b>Training Convergence on ImageNet 256×256.</b>
-    Intermediate FID values of DiT are approximated from previously published training curves for visualization only.
-  </em>
+  <b>NTK Analysis Across Diffusion Noise Levels.</b><br>
+  The NTK block structure becomes less distinct at high noise levels, while several eigenvalues decrease, indicating weaker mode-wise error correction under local frozen-kernel dynamics.
+</p>
+
+</div>
+
+<h2>📊 Main Results</h2>
+
+<p>
+RPDM improves learned representations and generation quality while accelerating training convergence across diffusion backbones, without external representation guidance.
+</p>
+
+<h3>Representation Quality</h3>
+
+<div align="center">
+
+<p>
+  <img src="./pics/representation_quality.png" width="95%" alt="Representation Quality Evaluation">
+</p>
+
+<p>
+  <em>Evaluation of learned representations through linear probing accuracy across diffusion timesteps and layer-wise effective rank across noise levels.</em>
+</p>
+
+</div>
+
+<h3>Training Convergence</h3>
+
+<p>
+RPDM consistently accelerates training convergence across six DiT and U-ViT backbones on ImageNet 256×256.
+</p>
+
+<div align="center">
+
+<p>
+  <img src="./pics/convergence_curve.png" width="95%" alt="Training Convergence Comparison on ImageNet">
+</p>
+
+<p>
+  <em>Convergence curves on ImageNet 256×256. Intermediate FID values of DiT are approximated from previously published training curves for visualization only.</em>
+</p>
+
+</div>
+
+<h3>Generated Samples</h3>
+
+<div align="center">
+
+<p>
+  <img src="./pics/samples.png" width="95%" alt="Generated ImageNet Samples">
+</p>
+
+<p>
+  <em>Selected samples generated on ImageNet 256×256 with classifier-free guidance (w = 4.0).</em>
 </p>
 
 </div>
