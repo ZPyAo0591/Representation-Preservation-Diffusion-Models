@@ -57,12 +57,15 @@ Diffusion models have achieved remarkable success, yet training remains ineffici
 
 <ul>
   <li>
+    <b>Problem Identification.</b>
     We identify <em>Representation Degradation</em>, showing that model outputs undergo substantial structural distortion across noise levels, accompanied by reduced representation quality.
   </li>
   <li>
+    <b>Theoretical Analysis.</b>
     We develop an NTK analysis showing how irreducible residuals across noise levels in standard diffusion training can induce gradient interference through shared parameters, perturbing and thereby degrading learned representations and increasing linear probe risk.
   </li>
   <li>
+    <b>Representation Preservation.</b>
     We derive an optimal allocation condition for preserving learned representations and propose RPDM, an architecture-agnostic framework that adaptively reallocates optimization across noise levels, which in turn improves representation and generation quality, accelerating training without external supervision.
   </li>
 </ul>
