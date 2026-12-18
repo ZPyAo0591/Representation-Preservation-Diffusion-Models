@@ -40,12 +40,63 @@
   </a>
 </p>
 
+<p>
+  <img src="./pics/prediction_distribution.png" width="100%" alt="Representation Degradation in Diffusion Models">
+</p>
+
+<p>
+  <em>
+    <b>Representation Degradation in Diffusion Models.</b>
+    As forward diffusion progressively corrupts the inputs,
+    the predicted image distribution becomes increasingly stretched and flattened,
+    while the predicted noise distribution shifts from isotropic to anisotropic.
+  </em>
+</p>
+
 </div>
 
 <h2>📌 Abstract</h2>
 
 <p>
 Diffusion models have achieved remarkable success, yet their training remains inefficient due to a severe optimization bottleneck, which we term <b>Representation Degradation</b>. As noise levels increase, the outputs of the trained model exhibit progressive structural distortion, which can destabilize training and impair generation quality. Our analysis shows that irreducible residuals induce gradient interference across noise levels through shared parameters, perturbing learned representations, while weak Neural Tangent Kernel (NTK) modes slow error correction. Based on a criterion for minimizing stationary parameter variance, we propose <b>Representation Preservation Diffusion Models (RPDM)</b>, which reallocate optimization across noise levels without external representation guidance. Across diffusion backbones, RPDM improves representation and generation quality, accelerating training convergence.
+</p>
+
+<h2>📊 Main Results</h2>
+
+<p>
+RPDM consistently accelerates training convergence across six DiT and U-ViT backbones on ImageNet 256×256, without external representation guidance.
+</p>
+
+<div align="center">
+
+<p>
+  <img src="./pics/convergence_curve.png" width="100%" alt="Training Convergence Comparison on ImageNet">
+</p>
+
+<p>
+  <em>
+    <b>Training Convergence on ImageNet 256×256.</b>
+    Intermediate FID values of DiT are approximated from previously published training curves for visualization only.
+  </em>
+</p>
+
+</div>
+
+<h2>🚀 Quick Start</h2>
+
+<p>Clone the repository and set up the environment:</p>
+
+```bash
+git clone https://github.com/ZPyAo0591/Representation-Preservation-Diffusion-Models.git
+cd Representation-Preservation-Diffusion-Models
+
+conda env create -f environment.yml
+conda activate diffusion
+```
+
+<p>
+Prepare the datasets following the Data Preparation instructions below.
+Training commands and experimental configurations are provided in <a href="./run.sh">run.sh</a>.
 </p>
 
 <h2>🛠️ Requirements and Installation</h2>
