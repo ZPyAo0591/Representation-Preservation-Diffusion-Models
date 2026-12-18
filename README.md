@@ -45,8 +45,12 @@
 </p>
 
 <p>
-  <b>Representation Degradation in Diffusion Models.</b><br>
-  As forward diffusion progressively corrupts the inputs, the predicted image distribution becomes increasingly stretched and flattened, while the predicted noise distribution shifts from isotropic to anisotropic.
+  <em>
+    <b>Representation Degradation in Diffusion Models.</b>
+    As forward diffusion progressively corrupts the inputs,
+    the predicted image distribution becomes increasingly stretched and flattened,
+    while the predicted noise distribution shifts from isotropic to anisotropic.
+  </em>
 </p>
 
 </div>
