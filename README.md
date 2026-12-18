@@ -66,7 +66,7 @@ Diffusion models have achieved remarkable success, yet training remains ineffici
   </li>
   <li>
     <b>Representation Preservation.</b>
-    We derive an optimal allocation condition for preserving learned representations and propose RPDM, an architecture-agnostic framework that adaptively reallocates optimization across noise levels, which in turn improves representation and generation quality, accelerating training without external supervision.
+    We derive an optimal allocation condition for preserving learned representations and propose RPDM, an architecture-agnostic framework that reallocates optimization across noise levels, which in turn improves representation and generation quality, accelerating training without external supervision.
   </li>
 </ul>
 
