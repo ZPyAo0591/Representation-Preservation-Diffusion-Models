@@ -33,10 +33,10 @@
     <img src="https://img.shields.io/badge/GitHub-RPDM-181717.svg?logo=github" alt="GitHub">
   </a>
   <a href="https://openreview.net/forum?id=pMqHnGtnUU">
-    <img src="https://img.shields.io/badge/NeurIPS%202026-5%2C%205%2C%205%20%2F%206-7B2CBF.svg" alt="NeurIPS 2026" title="5: Accept">
+    <img src="https://img.shields.io/badge/NeurIPS%202026-5%2C%205%2C%205%20%2F%206%20(Accept)-7B2CBF.svg" alt="NeurIPS 2026" title="5: Accept">
   </a>
   <a href="https://openreview.net/forum?id=5SIOkKsRDd">
-    <img src="https://img.shields.io/badge/ICLR%202027-3%2C%203%2C%203%20%2F%204-007ACC.svg" alt="ICLR 2027" title="3: Weak Accept">
+    <img src="https://img.shields.io/badge/ICLR%202027-3%2C%203%2C%203%20%2F%204%20(Weak%20Accept)-007ACC.svg" alt="ICLR 2027" title="3: Weak Accept">
   </a>
 </p>
 
