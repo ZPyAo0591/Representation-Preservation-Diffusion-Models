@@ -32,6 +32,12 @@
   <a href="https://github.com/ZPyAo0591/Representation-Preservation-Diffusion-Models">
     <img src="https://img.shields.io/badge/GitHub-RPDM-181717.svg?logo=github" alt="GitHub">
   </a>
+  <a href="https://openreview.net/forum?id=pMqHnGtnUU">
+    <img src="https://img.shields.io/badge/NeurIPS%202026-TBD-7B2CBF.svg" alt="NeurIPS 2026">
+  </a>
+  <a href="https://openreview.net/forum?id=5SIOkKsRDd">
+    <img src="https://img.shields.io/badge/ICLR%202027-TBD-007ACC.svg" alt="ICLR 2027">
+  </a>
 </p>
 
 </div>
